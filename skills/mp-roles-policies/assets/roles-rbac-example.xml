@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  RBAC building blocks, valid for midPoint 4.8 and 4.10:
+    1. application role  "LDAP Sales group"  -> LDAP account + membership in cn=sales (construction)
+    2. business role      "Sales Staff"      -> induces the application role, requestable, automatically assigned
+                                               to users whose department is Sales
+    3. SoD policy rule on "Sales Staff": cannot be combined with "Accounts Payable"
+  OIDs are placeholders: replace them, keep them stable across environments.
+-->
+<objects xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+         xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+         xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3">
+
+    <role oid="3b1f0a2c-5d6e-4f70-8a91-b2c3d4e5f601">
+        <name>LDAP Sales group</name>
+        <description>Application role: LDAP account and membership in cn=sales,ou=groups</description>
+        <inducement>
+            <construction>
+                <resourceRef oid="0c9a3e1f-6b2d-4c8e-a7f1-3d5b9e2c4a10" type="ResourceType"/>
+                <kind>account</kind>
+                <intent>default</intent>
+                <association>
+                    <ref>ri:group</ref>
+                    <outbound>
+                        <expression>
+                            <associationTargetSearch>
+                                <filter><q:text>attributes/ri:dn = "cn=sales,ou=groups,dc=example,dc=com"</q:text></filter>
+                                <searchStrategy>onResourceIfNeeded</searchStrategy>
+                            </associationTargetSearch>
+                        </expression>
+                    </outbound>
+                </association>
+            </construction>
+        </inducement>
+    </role>
+
+    <role oid="3b1f0a2c-5d6e-4f70-8a91-b2c3d4e5f602">
+        <name>Sales Staff</name>
+        <displayName>Sales staff</displayName>
+        <requestable>true</requestable>
+        <riskLevel>low</riskLevel>
+        <inducement>
+            <targetRef oid="3b1f0a2c-5d6e-4f70-8a91-b2c3d4e5f601" type="RoleType"/>
+        </inducement>
+        <autoassign>
+            <enabled>true</enabled>
+            <focus>
+                <selector><type>UserType</type></selector>
+                <mapping>
+                    <name>sales-department</name>
+                    <strength>strong</strength>
+                    <expression>
+                        <assignmentTargetSearch>
+                            <targetType>RoleType</targetType>
+                            <oid>3b1f0a2c-5d6e-4f70-8a91-b2c3d4e5f602</oid>
+                        </assignmentTargetSearch>
+                    </expression>
+                    <condition>
+                        <script>
+                            <code>focus?.organizationalUnit?.any { basic.stringify(it) == 'Sales' }</code>
+                        </script>
+                    </condition>
+                </mapping>
+            </focus>
+        </autoassign>
+        <assignment>
+            <policyRule>
+                <name>sod-sales-vs-accounts-payable</name>
+                <policyConstraints>
+                    <exclusion>
+                        <targetRef oid="3b1f0a2c-5d6e-4f70-8a91-b2c3d4e5f603" type="RoleType"/>
+                    </exclusion>
+                </policyConstraints>
+                <policyActions>
+                    <enforcement/>
+                </policyActions>
+            </policyRule>
+        </assignment>
+    </role>
+
+    <role oid="3b1f0a2c-5d6e-4f70-8a91-b2c3d4e5f603">
+        <name>Accounts Payable</name>
+        <requestable>true</requestable>
+    </role>
+</objects>

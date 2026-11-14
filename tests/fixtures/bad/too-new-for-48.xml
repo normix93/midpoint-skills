@@ -1,0 +1,11 @@
+<resource xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" oid="11111111-2222-3333-4444-555555555557">
+    <name>Uses 4.9+ associationType</name>
+    <schemaHandling>
+        <associationType>
+            <name>groupMembership</name>
+            <subject>
+                <objectType><kind>account</kind><intent>default</intent></objectType>
+            </subject>
+        </associationType>
+    </schemaHandling>
+</resource>

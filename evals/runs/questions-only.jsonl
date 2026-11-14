@@ -1,0 +1,40 @@
+{"id": "res-01", "q": "midPoint 4.10: my HR CSV resource has `<situation>deleted</situation>` with `<unlink/>`. Is that still valid? And on 4.8?"}
+{"id": "res-02", "q": "List all midPoint synchronization situations and the synchronization actions I can use in a reaction (4.10)."}
+{"id": "res-03", "q": "How do I make midPoint 4.10 ignore the AD Administrator and service accounts on a resource? Is the 4.8 way still OK?"}
+{"id": "res-04", "q": "Group membership in midPoint: what changes between 4.8 and 4.10 in the resource configuration?"}
+{"id": "res-05", "q": "Evolveum LDAP connector: which configuration property enables LDAPS or StartTLS, what values does it take, and what is the default port?"}
+{"id": "res-06", "q": "CSV connector: which property tells it which column is the unique key, which one is mandatory, and what is the default field delimiter?"}
+{"id": "res-07", "q": "I copied an old AD resource sample with winRmHost, winRmUsername and powershellArgumentStyle in the AD connector configuration. Will that work with the current connector-ldap AD connector?"}
+{"id": "res-08", "q": "How should a resource XML reference its connector so the same file works in dev, test and prod?"}
+{"id": "res-09", "q": "How do I configure correlation in 4.8+ so midPoint finds the owner of an existing account by employee number, and what happens when two users match?"}
+{"id": "res-10", "q": "Can I configure shadow caching per object type in midPoint 4.8?"}
+{"id": "map-01", "q": "Explain midPoint mapping strengths and when to use each."}
+{"id": "map-02", "q": "Which expression evaluator do I use in an object template to assign a role whose name comes from a user attribute?"}
+{"id": "map-03", "q": "My 4.10 mapping uses <enabled>false</enabled> to switch it off. Problem?"}
+{"id": "map-04", "q": "In a Groovy expression, how do I get the user's account shadow on a given resource?"}
+{"id": "map-05", "q": "Is there a function to check whether an object has an effective mark, and since which version?"}
+{"id": "map-06", "q": "Old expressions of ours use runAsRef to run as administrator. What is the current way?"}
+{"id": "rol-01", "q": "What are the values of assignmentPolicyEnforcement and which is the default?"}
+{"id": "rol-02", "q": "How do I express 'role A requires role B' as a policy constraint in 4.10? Is it available in 4.8?"}
+{"id": "rol-03", "q": "List the policy actions a midPoint policy rule can trigger."}
+{"id": "rol-04", "q": "A REST integration user gets 403 on GET /ws/rest/users/{oid}. Which authorizations does it need?"}
+{"id": "rol-05", "q": "Difference between assignment and inducement, and what does inducement order 2 mean?"}
+{"id": "qry-01", "q": "midPoint query language: find users who have a role assigned by the role's name, not OID."}
+{"id": "qry-02", "q": "Fix this midPoint filter: name == \"jack\" && givenName LIKE \"J%\""}
+{"id": "qry-03", "q": "Write a query that returns all roles assigned to user 'administrator' (reverse search)."}
+{"id": "qry-04", "q": "Can I use ownedBy in an authorization's object filter?"}
+{"id": "rst-01", "q": "Which REST call searches users with a query, and how do I get the total count? Does that work on 4.8?"}
+{"id": "rst-02", "q": "Can I approve an approval work item through the REST API in 4.8 LTS and 4.10?"}
+{"id": "rst-03", "q": "Which REST endpoints test a resource and start a task immediately?"}
+{"id": "tsk-01", "q": "Which activity work definitions do I use for initial import, reconciliation and live sync, and what replaced nonIterativeChangeExecution?"}
+{"id": "tsk-02", "q": "In 4.10, can certification campaign steps (start, next stage, remediation) run as tasks?"}
+{"id": "tsk-03", "q": "What are the possible task execution states in midPoint?"}
+{"id": "apr-01", "q": "How do I define who approves a role assignment in a policy rule's approval action?"}
+{"id": "apr-02", "q": "Which notifiers send certification e-mails (campaign start, stage, reviewer reminders)?"}
+{"id": "ntf-01", "q": "Which notifier sends a newly generated account password to the account owner, and which one notifies approvers about new work items?"}
+{"id": "ntf-02", "q": "How do I configure SMTP credentials for midPoint mail in 4.10?"}
+{"id": "ntf-03", "q": "Is there a notifier for activity policy rules (e.g. a task exceeding thresholds) in 4.8?"}
+{"id": "gui-01", "q": "How do module necessities work in a midPoint authentication sequence, and how would I set up MFA?"}
+{"id": "gui-02", "q": "My 4.10 security policy uses <name> on authentication modules. Fine?"}
+{"id": "gui-03", "q": "How do I customize the user dashboard in 4.8 \u2014 we used userDashboard in 4.4."}
+{"id": "gui-04", "q": "Which authentication modules can a midPoint 4.10 security policy use?"}

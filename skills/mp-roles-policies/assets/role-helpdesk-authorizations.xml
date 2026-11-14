@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Helpdesk role (valid for 4.8 and 4.10): can open the Users pages, read users, change user passwords and assign or
+  unassign requestable roles. Pattern: GUI authorization for the pages + model authorizations for the data,
+  split into request phase (what may be asked) and execution phase (what midPoint may then do).
+  Run "Authorization playground" (Configuration menu) to test it before giving it to people.
+-->
+<role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+      xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+      xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+      oid="9d8c7b6a-5e4f-4a3b-9c2d-1e0f2a3b4c5d">
+    <name>Helpdesk</name>
+    <authorization>
+        <name>gui-users</name>
+        <action>http://midpoint.evolveum.com/xml/ns/public/security/authorization-ui-3#usersAll</action>
+        <action>http://midpoint.evolveum.com/xml/ns/public/security/authorization-ui-3#dashboard</action>
+    </authorization>
+    <authorization>
+        <name>read-users-and-roles</name>
+        <action>http://midpoint.evolveum.com/xml/ns/public/security/authorization-model-3#read</action>
+        <object><type>UserType</type></object>
+        <object><type>RoleType</type></object>
+        <object><type>OrgType</type></object>
+    </authorization>
+    <authorization>
+        <name>change-user-passwords</name>
+        <action>http://midpoint.evolveum.com/xml/ns/public/security/authorization-model-3#modify</action>
+        <phase>request</phase>
+        <object><type>UserType</type></object>
+        <item>credentials/password/value</item>
+    </authorization>
+    <authorization>
+        <name>assign-requestable-roles</name>
+        <action>http://midpoint.evolveum.com/xml/ns/public/security/authorization-model-3#assign</action>
+        <action>http://midpoint.evolveum.com/xml/ns/public/security/authorization-model-3#unassign</action>
+        <phase>request</phase>
+        <object><type>UserType</type></object>
+        <target>
+            <type>RoleType</type>
+            <filter><q:text>requestable = true</q:text></filter>
+        </target>
+        <relation>org:default</relation>
+    </authorization>
+    <authorization>
+        <name>execute-user-changes</name>
+        <description>Lets midPoint carry out the consequences (accounts, computed attributes) of allowed requests.</description>
+        <action>http://midpoint.evolveum.com/xml/ns/public/security/authorization-model-3#modify</action>
+        <phase>execution</phase>
+        <object><type>UserType</type></object>
+    </authorization>
+    <authorization>
+        <name>execute-shadows</name>
+        <action>http://midpoint.evolveum.com/xml/ns/public/security/authorization-model-3#add</action>
+        <action>http://midpoint.evolveum.com/xml/ns/public/security/authorization-model-3#modify</action>
+        <action>http://midpoint.evolveum.com/xml/ns/public/security/authorization-model-3#delete</action>
+        <phase>execution</phase>
+        <object><type>ShadowType</type></object>
+    </authorization>
+</role>

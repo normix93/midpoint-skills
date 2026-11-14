@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Message template (4.5+; valid for 4.8 and 4.10) used by the generalNotifier in notification-config.xml. -->
+<messageTemplate xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+                 oid="e5f6a7b8-c9d0-4e1f-8a2b-3c4d5e6f7a80">
+    <name>User disabled (to manager)</name>
+    <defaultContent>
+        <subjectExpression>
+            <script>
+                <language>velocity</language>
+                <code>Account disabled: $!requestee.fullName</code>
+            </script>
+        </subjectExpression>
+        <bodyExpression>
+            <script>
+                <language>velocity</language>
+                <code>Hello,
+
+the identity of $!requestee.fullName ($!requestee.name) has been disabled.
+Changed by: $!requester.name
+
+This is an automatic message from the identity management system.</code>
+            </script>
+        </bodyExpression>
+    </defaultContent>
+    <localizedContent>
+        <language>it</language>
+        <subjectExpression>
+            <script>
+                <language>velocity</language>
+                <code>Utenza disabilitata: $!requestee.fullName</code>
+            </script>
+        </subjectExpression>
+        <bodyExpression>
+            <script>
+                <language>velocity</language>
+                <code>Buongiorno,
+
+l'identità di $!requestee.fullName ($!requestee.name) è stata disabilitata.
+Modifica eseguita da: $!requester.name
+
+Messaggio automatico del sistema di gestione delle identità.</code>
+            </script>
+        </bodyExpression>
+    </localizedContent>
+</messageTemplate>

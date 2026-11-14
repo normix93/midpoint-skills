@@ -1,0 +1,19 @@
+<resource xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+          xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+          xmlns:icfc="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/connector-schema-3"
+          xmlns:cfg="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/bundle/com.evolveum.polygon.connector-ldap/com.evolveum.polygon.connector.ldap.LdapConnector"
+          oid="11111111-2222-3333-4444-555555555559">
+    <name>LDAP with typos</name>
+    <connectorRef type="ConnectorType">
+        <filter><q:text>connectorType = "com.evolveum.polygon.connector.ldap.LdapConnector"</q:text></filter>
+    </connectorRef>
+    <connectorConfiguration>
+        <icfc:configurationProperties>
+            <cfg:port>636</cfg:port>
+            <cfg:baseDN>dc=example,dc=com</cfg:baseDN>
+            <cfg:bindPassword>secret</cfg:bindPassword>
+            <cfg:filePath>/tmp/x.csv</cfg:filePath>
+        </icfc:configurationProperties>
+    </connectorConfiguration>
+</resource>

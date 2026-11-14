@@ -1,0 +1,12 @@
+{
+  "name": "midpoint-skills",
+  "owner": { "name": "normix", "url": "https://github.com/normix93" },
+  "plugins": [
+    {
+      "name": "midpoint-skills",
+      "source": "./",
+      "description": "Reference skills for Evolveum midPoint 4.8 LTS and 4.10: schema + validator, resources/connectors, mappings, roles and policies, query/REST, tasks, approvals/certifications, notifications, GUI/auth.",
+      "version": "0.1.0"
+    }
+  ]
+}

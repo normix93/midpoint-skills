@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Two-stage approval for every role that has this metarole assigned (valid for 4.8 and 4.10):
+    stage 1: requester's line manager (first decision wins; no manager -> reject)
+    stage 2: owners of the requested role (all must approve; escalate after 3 days - timed actions are marked experimental in the schema)
+  Assign this metarole to roles (assignment with targetRef to it) - the policy rule sits in an order-2 inducement.
+  Pattern based on Evolveum's Apache-licensed samples (github.com/Evolveum/midpoint-samples).
+-->
+<role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+      xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+      oid="b7c6d5e4-f3a2-4b1c-9d8e-7f6a5b4c3d2e">
+    <name>Metarole: approval by manager and role owner</name>
+    <inducement>
+        <order>2</order>
+        <policyRule>
+            <name>approve-assignment</name>
+            <policyConstraints>
+                <assignment>
+                    <operation>add</operation>
+                </assignment>
+            </policyConstraints>
+            <policyActions>
+                <approval>
+                    <approvalSchema>
+                        <stage>
+                            <name>Line manager</name>
+                            <approverExpression>
+                                <script>
+                                    <code>midpoint.getManagersOidsExceptUser(object)</code>
+                                </script>
+                            </approverExpression>
+                            <evaluationStrategy>firstDecides</evaluationStrategy>
+                            <outcomeIfNoApprovers>reject</outcomeIfNoApprovers>
+                        </stage>
+                        <stage>
+                            <name>Role owner</name>
+                            <approverRelation>org:owner</approverRelation>
+                            <evaluationStrategy>allMustApprove</evaluationStrategy>
+                            <outcomeIfNoApprovers>reject</outcomeIfNoApprovers>
+                            <timedActions>
+                                <time><value>P3D</value></time>
+                                <actions>
+                                    <escalate>
+                                        <approverRef oid="c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f" type="UserType"/> <!-- e.g. IAM team lead -->
+                                        <delegationMethod>addAssignees</delegationMethod>
+                                    </escalate>
+                                </actions>
+                            </timedActions>
+                        </stage>
+                    </approvalSchema>
+                </approval>
+            </policyActions>
+        </policyRule>
+    </inducement>
+</role>

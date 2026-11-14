@@ -1,0 +1,11 @@
+{
+  "name": "midpoint-skills",
+  "displayName": "midPoint Skills (unofficial)",
+  "version": "0.1.0",
+  "description": "Reference skills for Evolveum midPoint 4.8 LTS and 4.10: schema lookup and XML validation, resources and connectors (schemaHandling, synchronization, correlation, associations, connector properties), mappings and expressions, roles/archetypes/policies/authorizations, query language and REST API, tasks, approvals and certifications, notifications, GUI and authentication. Generated from midPoint's own XSDs and Java sources; never connects to a midPoint instance. Not affiliated with Evolveum.",
+  "author": { "name": "normix", "url": "https://github.com/normix93" },
+  "homepage": "https://github.com/normix93/midpoint-skills",
+  "repository": "https://github.com/normix93/midpoint-skills",
+  "license": "MIT",
+  "keywords": ["midpoint", "evolveum", "iam", "iga", "identity-management", "connid", "ldap", "active-directory", "rbac", "provisioning"]
+}

@@ -1,0 +1,838 @@
+{
+ "com.evolveum.polygon.connector.csv.CsvConnector": {
+  "properties": {
+   "assocAttrDirect": {
+    "required": false,
+    "type": "String"
+   },
+   "assocAttrIndirect": {
+    "required": false,
+    "type": "String"
+   },
+   "auxiliary": {
+    "required": false,
+    "type": "boolean"
+   },
+   "commentMarker": {
+    "required": false,
+    "type": "String"
+   },
+   "container": {
+    "required": false,
+    "type": "boolean"
+   },
+   "encoding": {
+    "required": false,
+    "type": "String"
+   },
+   "escape": {
+    "required": false,
+    "type": "String"
+   },
+   "fieldDelimiter": {
+    "required": false,
+    "type": "String"
+   },
+   "filePath": {
+    "required": true,
+    "type": "File"
+   },
+   "headerExists": {
+    "required": false,
+    "type": "boolean"
+   },
+   "ignoreEmptyLines": {
+    "required": false,
+    "type": "boolean"
+   },
+   "ignoreIdentifierCase": {
+    "required": false,
+    "type": "boolean"
+   },
+   "ignoreSurroundingSpaces": {
+    "required": false,
+    "type": "boolean"
+   },
+   "lastLoginDateAttribute": {
+    "required": false,
+    "type": "String"
+   },
+   "lastLoginDateFormat": {
+    "required": false,
+    "type": "String"
+   },
+   "managedAssociationPairs": {
+    "required": false,
+    "type": "String[]"
+   },
+   "multivalueAttributes": {
+    "required": false,
+    "type": "String"
+   },
+   "multivalueDelimiter": {
+    "required": false,
+    "type": "String"
+   },
+   "nameAttribute": {
+    "required": false,
+    "type": "String"
+   },
+   "objectClassDefinition": {
+    "required": false,
+    "type": "File"
+   },
+   "passwordAttribute": {
+    "required": false,
+    "type": "String"
+   },
+   "preserveOldSyncFiles": {
+    "required": false,
+    "type": "int"
+   },
+   "quote": {
+    "required": false,
+    "type": "String"
+   },
+   "quoteMode": {
+    "required": false,
+    "type": "String"
+   },
+   "readOnly": {
+    "required": false,
+    "type": "boolean"
+   },
+   "recordSeparator": {
+    "required": false,
+    "type": "String"
+   },
+   "tmpFolder": {
+    "required": false,
+    "type": "File"
+   },
+   "trailingDelimiter": {
+    "required": false,
+    "type": "boolean"
+   },
+   "trim": {
+    "required": false,
+    "type": "boolean"
+   },
+   "uniqueAttribute": {
+    "required": false,
+    "type": "String"
+   }
+  },
+  "reference": "references/connectors/csv.md",
+  "release": "connector-csv v2.10"
+ },
+ "com.evolveum.polygon.connector.ldap.LdapConnector": {
+  "properties": {
+   "additionalSearchFilter": {
+    "required": false,
+    "type": "String"
+   },
+   "allowUnknownAttributes": {
+    "required": false,
+    "type": "boolean"
+   },
+   "allowUntrustedSsl": {
+    "required": false,
+    "type": "boolean"
+   },
+   "alternativeObjectClassDetection": {
+    "required": false,
+    "type": "boolean"
+   },
+   "attributesNotReturnedByDefault": {
+    "required": false,
+    "type": "String[]"
+   },
+   "attributesToSynchronize": {
+    "required": false,
+    "type": "String[]"
+   },
+   "authenticationType": {
+    "required": false,
+    "type": "String"
+   },
+   "auxiliaryObjectClasses": {
+    "required": false,
+    "type": "String[]"
+   },
+   "baseContext": {
+    "required": false,
+    "type": "String"
+   },
+   "baseContextToSynchronize": {
+    "required": false,
+    "type": "String"
+   },
+   "bindDn": {
+    "required": false,
+    "type": "String"
+   },
+   "bindPassword": {
+    "required": false,
+    "type": "GuardedString"
+   },
+   "changeLogBlockSize": {
+    "required": false,
+    "type": "int"
+   },
+   "changeNumberAttribute": {
+    "required": false,
+    "type": "String"
+   },
+   "checkAliveRootDse": {
+    "required": false,
+    "type": "boolean"
+   },
+   "checkAliveTimeout": {
+    "required": false,
+    "type": "Long"
+   },
+   "closeTimeout": {
+    "required": false,
+    "type": "Long"
+   },
+   "connectTimeout": {
+    "required": false,
+    "type": "Long"
+   },
+   "connectionSecurity": {
+    "required": false,
+    "type": "String"
+   },
+   "defaultSearchScope": {
+    "required": false,
+    "type": "String"
+   },
+   "enableExtraTests": {
+    "required": false,
+    "type": "boolean"
+   },
+   "enabledCipherSuites": {
+    "required": false,
+    "type": "String[]"
+   },
+   "enabledSecurityProtocols": {
+    "required": false,
+    "type": "String[]"
+   },
+   "encodeStringOnNormalizationFailure": {
+    "required": false,
+    "type": "boolean"
+   },
+   "filterOutMemberOfValues": {
+    "required": false,
+    "type": "boolean"
+   },
+   "forceTreeDeleteObjectClasses": {
+    "required": false,
+    "type": "String[]"
+   },
+   "groupObjectClasses": {
+    "required": false,
+    "type": "String[]"
+   },
+   "host": {
+    "required": true,
+    "type": "String"
+   },
+   "includeObjectClassFilter": {
+    "required": false,
+    "type": "boolean"
+   },
+   "languageTagAttributes": {
+    "required": false,
+    "type": "String[]"
+   },
+   "lastLoginDateAttribute": {
+    "required": false,
+    "type": "String"
+   },
+   "lockoutStrategy": {
+    "required": false,
+    "type": "String"
+   },
+   "logSchemaErrors": {
+    "required": false,
+    "type": "boolean"
+   },
+   "managedAssociationPairs": {
+    "required": false,
+    "type": "String[]"
+   },
+   "maximumNumberOfAttempts": {
+    "required": false,
+    "type": "int"
+   },
+   "memberOfAllowedValues": {
+    "required": false,
+    "type": "String[]"
+   },
+   "modifiersNamesToFilterOut": {
+    "required": false,
+    "type": "String[]"
+   },
+   "objectClassesToSynchronize": {
+    "required": false,
+    "type": "String[]"
+   },
+   "openLdapAccessLogAdditionalFilter": {
+    "required": false,
+    "type": "String"
+   },
+   "openLdapAccessLogDn": {
+    "required": false,
+    "type": "String"
+   },
+   "operationalAttributes": {
+    "required": false,
+    "type": "String[]"
+   },
+   "pagingBlockSize": {
+    "required": false,
+    "type": "int"
+   },
+   "pagingStrategy": {
+    "required": false,
+    "type": "String"
+   },
+   "passwordAttribute": {
+    "required": false,
+    "type": "String"
+   },
+   "passwordHashAlgorithm": {
+    "required": false,
+    "type": "String"
+   },
+   "passwordReadStrategy": {
+    "required": false,
+    "type": "String"
+   },
+   "placeholderMember": {
+    "required": false,
+    "type": "String"
+   },
+   "port": {
+    "required": false,
+    "type": "int"
+   },
+   "readOperationTimeout": {
+    "required": false,
+    "type": "Long"
+   },
+   "readSchema": {
+    "required": false,
+    "type": "boolean"
+   },
+   "referralStrategy": {
+    "required": false,
+    "type": "String"
+   },
+   "runAsStrategy": {
+    "required": false,
+    "type": "String"
+   },
+   "schemaQuirksMode": {
+    "required": false,
+    "type": "boolean"
+   },
+   "sendTimeout": {
+    "required": false,
+    "type": "Long"
+   },
+   "servers": {
+    "required": false,
+    "type": "String[]"
+   },
+   "sslProtocol": {
+    "required": false,
+    "type": "String"
+   },
+   "structuralObjectClassesToAuxiliary": {
+    "required": false,
+    "type": "boolean"
+   },
+   "switchBackInterval": {
+    "required": false,
+    "type": "long"
+   },
+   "synchronizationStrategy": {
+    "required": false,
+    "type": "String"
+   },
+   "tcpKeepAlive": {
+    "required": false,
+    "type": "boolean"
+   },
+   "testMode": {
+    "required": false,
+    "type": "String"
+   },
+   "timeout": {
+    "required": false,
+    "type": "Long"
+   },
+   "timestampPresentation": {
+    "required": false,
+    "type": "String"
+   },
+   "tolerateMultivalueReduction": {
+    "required": false,
+    "type": "boolean"
+   },
+   "uidAttribute": {
+    "required": false,
+    "type": "String"
+   },
+   "usePermissiveModify": {
+    "required": false,
+    "type": "String"
+   },
+   "useTreeDelete": {
+    "required": false,
+    "type": "String"
+   },
+   "useUnbind": {
+    "required": false,
+    "type": "boolean"
+   },
+   "useUnsafeNameHint": {
+    "required": false,
+    "type": "boolean"
+   },
+   "vlvSortAttribute": {
+    "required": false,
+    "type": "String"
+   },
+   "vlvSortOrderingRule": {
+    "required": false,
+    "type": "String"
+   },
+   "writeOperationTimeout": {
+    "required": false,
+    "type": "Long"
+   }
+  },
+  "reference": "references/connectors/ldap.md",
+  "release": "connector-ldap v3.10"
+ },
+ "com.evolveum.polygon.connector.ldap.ad.AdLdapConnector": {
+  "properties": {
+   "addDefaultObjectCategory": {
+    "required": false,
+    "type": "boolean"
+   },
+   "additionalSearchFilter": {
+    "required": false,
+    "type": "String"
+   },
+   "allowBruteForceSearch": {
+    "required": false,
+    "type": "boolean"
+   },
+   "allowFSPProcessing": {
+    "required": false,
+    "type": "boolean"
+   },
+   "allowUnknownAttributes": {
+    "required": false,
+    "type": "boolean"
+   },
+   "allowUntrustedSsl": {
+    "required": false,
+    "type": "boolean"
+   },
+   "alternativeObjectClassDetection": {
+    "required": false,
+    "type": "boolean"
+   },
+   "attributesNotReturnedByDefault": {
+    "required": false,
+    "type": "String[]"
+   },
+   "attributesToSynchronize": {
+    "required": false,
+    "type": "String[]"
+   },
+   "authenticationType": {
+    "required": false,
+    "type": "String"
+   },
+   "auxiliaryObjectClasses": {
+    "required": false,
+    "type": "String[]"
+   },
+   "baseContext": {
+    "required": false,
+    "type": "String"
+   },
+   "baseContextToSynchronize": {
+    "required": false,
+    "type": "String"
+   },
+   "bindDn": {
+    "required": false,
+    "type": "String"
+   },
+   "bindPassword": {
+    "required": false,
+    "type": "GuardedString"
+   },
+   "changeLogBlockSize": {
+    "required": false,
+    "type": "int"
+   },
+   "changeNumberAttribute": {
+    "required": false,
+    "type": "String"
+   },
+   "checkAliveRootDse": {
+    "required": false,
+    "type": "boolean"
+   },
+   "checkAliveTimeout": {
+    "required": false,
+    "type": "Long"
+   },
+   "closeTimeout": {
+    "required": false,
+    "type": "Long"
+   },
+   "connectTimeout": {
+    "required": false,
+    "type": "Long"
+   },
+   "connectionSecurity": {
+    "required": false,
+    "type": "String"
+   },
+   "defaultSearchScope": {
+    "required": false,
+    "type": "String"
+   },
+   "enableExtraTests": {
+    "required": false,
+    "type": "boolean"
+   },
+   "enabledCipherSuites": {
+    "required": false,
+    "type": "String[]"
+   },
+   "enabledSecurityProtocols": {
+    "required": false,
+    "type": "String[]"
+   },
+   "encodeStringOnNormalizationFailure": {
+    "required": false,
+    "type": "boolean"
+   },
+   "filterOutMemberOfValues": {
+    "required": false,
+    "type": "boolean"
+   },
+   "forcePasswordChangeAtNextLogon": {
+    "required": false,
+    "type": "boolean"
+   },
+   "forceTreeDeleteObjectClasses": {
+    "required": false,
+    "type": "String[]"
+   },
+   "globalCatalogServers": {
+    "required": false,
+    "type": "String[]"
+   },
+   "globalCatalogStrategy": {
+    "required": false,
+    "type": "String"
+   },
+   "groupObjectClass": {
+    "required": false,
+    "type": "String"
+   },
+   "groupObjectClasses": {
+    "required": false,
+    "type": "String[]"
+   },
+   "groupObjectMemberAttribute": {
+    "required": false,
+    "type": "String"
+   },
+   "host": {
+    "required": true,
+    "type": "String"
+   },
+   "includeObjectCategoryFilter": {
+    "required": false,
+    "type": "boolean"
+   },
+   "includeObjectClassFilter": {
+    "required": false,
+    "type": "boolean"
+   },
+   "lastLoginDateAttribute": {
+    "required": false,
+    "type": "String"
+   },
+   "logSchemaErrors": {
+    "required": false,
+    "type": "boolean"
+   },
+   "managedAssociationPairs": {
+    "required": false,
+    "type": "String[]"
+   },
+   "maximumNumberOfAttempts": {
+    "required": false,
+    "type": "int"
+   },
+   "memberOfAllowedValues": {
+    "required": false,
+    "type": "String[]"
+   },
+   "modifiersNamesToFilterOut": {
+    "required": false,
+    "type": "String[]"
+   },
+   "nativeAdSchema": {
+    "required": false,
+    "type": "boolean"
+   },
+   "objectClassesToSynchronize": {
+    "required": false,
+    "type": "String[]"
+   },
+   "operationalAttributes": {
+    "required": false,
+    "type": "String[]"
+   },
+   "pagingBlockSize": {
+    "required": false,
+    "type": "int"
+   },
+   "pagingStrategy": {
+    "required": false,
+    "type": "String"
+   },
+   "passwordAttribute": {
+    "required": false,
+    "type": "String"
+   },
+   "passwordHashAlgorithm": {
+    "required": false,
+    "type": "String"
+   },
+   "passwordReadStrategy": {
+    "required": false,
+    "type": "String"
+   },
+   "port": {
+    "required": false,
+    "type": "int"
+   },
+   "rawUserAccountControlAttribute": {
+    "required": false,
+    "type": "boolean"
+   },
+   "rawUserParametersAttribute": {
+    "required": false,
+    "type": "boolean"
+   },
+   "readOperationTimeout": {
+    "required": false,
+    "type": "Long"
+   },
+   "readSchema": {
+    "required": false,
+    "type": "boolean"
+   },
+   "referralStrategy": {
+    "required": false,
+    "type": "String"
+   },
+   "runAsStrategy": {
+    "required": false,
+    "type": "String"
+   },
+   "schemaQuirksMode": {
+    "required": false,
+    "type": "boolean"
+   },
+   "sendDirSyncSecurityFlag": {
+    "required": false,
+    "type": "boolean"
+   },
+   "sendTimeout": {
+    "required": false,
+    "type": "Long"
+   },
+   "servers": {
+    "required": false,
+    "type": "String[]"
+   },
+   "sslProtocol": {
+    "required": false,
+    "type": "String"
+   },
+   "structuralObjectClassesToAuxiliary": {
+    "required": false,
+    "type": "boolean"
+   },
+   "switchBackInterval": {
+    "required": false,
+    "type": "long"
+   },
+   "synchronizationStrategy": {
+    "required": false,
+    "type": "String"
+   },
+   "tcpKeepAlive": {
+    "required": false,
+    "type": "boolean"
+   },
+   "testMode": {
+    "required": false,
+    "type": "String"
+   },
+   "timeout": {
+    "required": false,
+    "type": "Long"
+   },
+   "timestampPresentation": {
+    "required": false,
+    "type": "String"
+   },
+   "tweakSchema": {
+    "required": false,
+    "type": "boolean"
+   },
+   "uidAttribute": {
+    "required": false,
+    "type": "String"
+   },
+   "usePermissiveModify": {
+    "required": false,
+    "type": "String"
+   },
+   "useTreeDelete": {
+    "required": false,
+    "type": "String"
+   },
+   "useUnbind": {
+    "required": false,
+    "type": "boolean"
+   },
+   "useUnsafeNameHint": {
+    "required": false,
+    "type": "boolean"
+   },
+   "userObjectClass": {
+    "required": false,
+    "type": "String"
+   },
+   "userParametersThrowException": {
+    "required": false,
+    "type": "boolean"
+   },
+   "vlvSortAttribute": {
+    "required": false,
+    "type": "String"
+   },
+   "vlvSortOrderingRule": {
+    "required": false,
+    "type": "String"
+   },
+   "writeOperationTimeout": {
+    "required": false,
+    "type": "Long"
+   }
+  },
+  "reference": "references/connectors/ldap.md",
+  "release": "connector-ldap v3.10"
+ },
+ "com.evolveum.polygon.connector.msgraphapi.MSGraphConnector": {
+  "properties": {
+   "certificateBasedAuthentication": {
+    "required": false,
+    "type": "boolean"
+   },
+   "certificatePath": {
+    "required": false,
+    "type": "String"
+   },
+   "clientId": {
+    "required": true,
+    "type": "String"
+   },
+   "clientSecret": {
+    "required": true,
+    "type": "GuardedString"
+   },
+   "disabledPlans": {
+    "required": false,
+    "type": "String[]"
+   },
+   "inviteGuests": {
+    "required": false,
+    "type": "boolean"
+   },
+   "inviteMessage": {
+    "required": false,
+    "type": "String"
+   },
+   "inviteRedirectUrl": {
+    "required": false,
+    "type": "String"
+   },
+   "pageSize": {
+    "required": false,
+    "type": "String"
+   },
+   "pathToFailoverTrustStore": {
+    "required": false,
+    "type": "String"
+   },
+   "privateKeyPath": {
+    "required": false,
+    "type": "String"
+   },
+   "proxyHost": {
+    "required": false,
+    "type": "String"
+   },
+   "proxyPort": {
+    "required": false,
+    "type": "String"
+   },
+   "sendInviteMail": {
+    "required": false,
+    "type": "boolean"
+   },
+   "tenantId": {
+    "required": true,
+    "type": "String"
+   },
+   "throttlingRetryCount": {
+    "required": false,
+    "type": "Integer"
+   },
+   "throttlingRetryWait": {
+    "required": false,
+    "type": "String"
+   },
+   "treatNetIdAsAlreadyExists": {
+    "required": false,
+    "type": "boolean"
+   },
+   "validateWithFailoverTrust": {
+    "required": false,
+    "type": "boolean"
+   }
+  },
+  "reference": "references/connectors/msgraph.md",
+  "release": "connector-microsoft-graph-api v1.2.0.0"
+ }
+}

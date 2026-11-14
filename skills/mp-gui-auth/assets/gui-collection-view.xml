@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  GUI customization (valid for 4.8 and 4.10): an object collection "Contractors expiring in 30 days" and a menu entry
+  under Users showing it with custom columns. The adminGuiConfiguration part goes into the system configuration
+  (global), a role (for its members) or an archetype; it is wrapped in a role here so the file validates.
+-->
+<objects xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3">
+
+    <objectCollection oid="f6a7b8c9-d0e1-4f2a-8b3c-4d5e6f7a8b90">
+        <name>Contractors expiring in 30 days</name>
+        <type>UserType</type>
+        <filter>
+            <q:text>
+                archetypeRef/@/name = "Contractor"
+                and activation/validTo &lt; `basic.fromNow("P30D")`
+            </q:text>
+        </filter>
+    </objectCollection>
+
+    <role oid="f6a7b8c9-d0e1-4f2a-8b3c-4d5e6f7a8b91">
+        <name>GUI: HR views</name>
+        <adminGuiConfiguration>
+            <objectCollectionViews>
+                <objectCollectionView>
+                    <identifier>contractors-expiring</identifier>
+                    <display>
+                        <label>Contractors expiring soon</label>
+                        <icon><cssClass>fa fa-hourglass-half</cssClass></icon>
+                    </display>
+                    <displayOrder>100</displayOrder>
+                    <type>UserType</type>
+                    <collection>
+                        <collectionRef oid="f6a7b8c9-d0e1-4f2a-8b3c-4d5e6f7a8b90" type="ObjectCollectionType"/>
+                    </collection>
+                    <column>
+                        <name>name</name>
+                        <path>name</path>
+                    </column>
+                    <column>
+                        <name>fullName</name>
+                        <path>fullName</path>
+                        <previousColumn>name</previousColumn>
+                    </column>
+                    <column>
+                        <name>validTo</name>
+                        <path>activation/validTo</path>
+                        <previousColumn>fullName</previousColumn>
+                    </column>
+                    <includeDefaultColumns>false</includeDefaultColumns>
+                </objectCollectionView>
+            </objectCollectionViews>
+        </adminGuiConfiguration>
+    </role>
+</objects>

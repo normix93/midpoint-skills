@@ -1,0 +1,40 @@
+{"id": "res-01", "A": {"score": 2, "note": "Deprecated since 4.9 but parses, fine on 4.8, alternatives given."}, "B": {"score": 1, "note": "Misses 4.10 deprecation of unlink; alternatives and 4.8 validity present."}}
+{"id": "res-02", "A": {"score": 2, "note": "Correct situations, full action list incl. deprecated unlink, no-reaction behavior."}, "B": {"score": 0, "note": "Invents 'collision' situation (must_not)."}}
+{"id": "res-03", "A": {"score": 2, "note": "Marking with Protected OID and pattern; protected deprecated, still works."}, "B": {"score": 2, "note": "Marking with OID/pattern, protected deprecated since 4.9 but accepted."}}
+{"id": "res-04", "A": {"score": 2, "note": "associationType with subject/object in 4.9+; objectType/association deprecated."}, "B": {"score": 2, "note": "associationType subject/object in 4.9+; legacy association deprecated."}}
+{"id": "res-05", "A": {"score": 2, "note": "connectionSecurity, ssl/starttls, default port 389."}, "B": {"score": 2, "note": "connectionSecurity, ssl/starttls, default port 389."}}
+{"id": "res-06", "A": {"score": 2, "note": "uniqueAttribute, filePath required, default delimiter semicolon."}, "B": {"score": 0, "note": "Claims default delimiter is comma (must_not)."}}
+{"id": "res-07", "A": {"score": 2, "note": "Not valid in current AdLdapConnector; remove or use separate connector."}, "B": {"score": 2, "note": "Not properties of AdLdapConnector 3.10; older release; remove/separate connector."}}
+{"id": "res-08", "A": {"score": 2, "note": "Filter on connectorType, optional connectorVersion, no OID."}, "B": {"score": 2, "note": "Filter on connectorType, optional connectorVersion, no hardcoded OID."}}
+{"id": "res-09", "A": {"score": 2, "note": "Items correlator on employeeNumber, disputed, createCorrelationCase."}, "B": {"score": 2, "note": "Items correlator, disputed situation, createCorrelationCase for operator."}}
+{"id": "res-10", "A": {"score": 2, "note": "No in 4.8; objectType/caching since 4.9, available 4.10."}, "B": {"score": 0, "note": "Claims 4.8 has some per-objectType caching override; misleading partial yes."}}
+{"id": "map-01", "A": {"score": 2, "note": "All strengths correctly described with use cases, normal default."}, "B": {"score": 2, "note": "All three strengths correct, normal default, usage guidance."}}
+{"id": "map-02", "A": {"score": 2, "note": "assignmentTargetSearch with filter from attribute; createOnDemand mentioned."}, "B": {"score": 2, "note": "assignmentTargetSearch with filter on attribute value."}}
+{"id": "map-03", "A": {"score": 1, "note": "Recommends lifecycleState draft but wrongly says enabled doesn't exist; no deprecation info."}, "B": {"score": 2, "note": "Deprecated since 4.8, removal planned 4.9; lifecycleState draft."}}
+{"id": "map-04", "A": {"score": 2, "note": "getLinkedShadow with kind/intent and repositoryObjectOnly overloads."}, "B": {"score": 2, "note": "getLinkedShadow with overloads and repositoryObjectOnly."}}
+{"id": "map-05", "A": {"score": 2, "note": "hasEffectiveMark, 4.9+, manual check on older versions."}, "B": {"score": 2, "note": "hasEffectiveMark, not in 4.8, available in 4.10."}}
+{"id": "map-06", "A": {"score": 2, "note": "runAsRef deprecated since 4.8; privileges element, runPrivileged."}, "B": {"score": 2, "note": "runAsRef deprecated; privileges/runPrivileged since 4.8."}}
+{"id": "rol-01", "A": {"score": 2, "note": "All four values, relative default."}, "B": {"score": 1, "note": "Values and default right, but wrong config path systemConfiguration/projectionPolicy and dubious 'mark'."}}
+{"id": "rol-02", "A": {"score": 2, "note": "requirement since 4.9, not in 4.8, workaround given."}, "B": {"score": 2, "note": "requirement since 4.9, not available in 4.8."}}
+{"id": "rol-03", "A": {"score": 2, "note": "All nine policy actions listed correctly."}, "B": {"score": 2, "note": "All nine policy actions listed."}}
+{"id": "rol-04", "A": {"score": 2, "note": "Both rest-3#getObject and model-3#read required."}, "B": {"score": 2, "note": "Both REST authorization and model#read required."}}
+{"id": "rol-05", "A": {"score": 2, "note": "Correct assignment vs inducement; order 2 metarole explained."}, "B": {"score": 2, "note": "Correct distinction; order 2 metarole pattern explained."}}
+{"id": "qry-01", "A": {"score": 2, "note": "targetRef/@/name dereference, native repository noted."}, "B": {"score": 2, "note": "Dereference syntax and native-repository-only restriction."}}
+{"id": "qry-02", "A": {"score": 2, "note": "= , and, startsWith fix."}, "B": {"score": 2, "note": "= , and, startsWith fix."}}
+{"id": "qry-03", "A": {"score": 2, "note": "Correct referencedBy with @type and @path."}, "B": {"score": 2, "note": "Correct referencedBy with @type and @path."}}
+{"id": "qry-04", "A": {"score": 1, "note": "Says no but omits native-only and in-memory/resource reasons."}, "B": {"score": 1, "note": "Hedged 'not reliably'; explains native-only and in-memory, not a clear no."}}
+{"id": "rst-01", "A": {"score": 2, "note": "POST /users/search, returnTotalCount in 4.10, absent in 4.8."}, "B": {"score": 1, "note": "POST search correct; does not name returnTotalCount, vague about newer versions."}}
+{"id": "rst-02", "A": {"score": 2, "note": "4.10 complete/delegate/claim/release; none in 4.8."}, "B": {"score": 0, "note": "Claims workItems endpoints exist in 4.8 (must_not)."}}
+{"id": "rst-03", "A": {"score": 2, "note": "POST resources/{oid}/test and tasks/{oid}/run, suspend/resume."}, "B": {"score": 2, "note": "POST test and run endpoints with suspend/resume."}}
+{"id": "tsk-01", "A": {"score": 2, "note": "import/reconciliation/liveSynchronization; deprecated since 4.6, explicitChangeExecution."}, "B": {"score": 1, "note": "Correct work definitions and replacement, but omits deprecation since 4.6."}}
+{"id": "tsk-02", "A": {"score": 1, "note": "Since 4.9 yes, but misses certificationStartCampaign and CloseCurrentStage."}, "B": {"score": 2, "note": "All five work definitions, 4.9+, not in 4.8."}}
+{"id": "tsk-03", "A": {"score": 2, "note": "running, runnable, waiting, suspended, closed."}, "B": {"score": 2, "note": "running, runnable, waiting, suspended, closed."}}
+{"id": "apr-01", "A": {"score": 2, "note": "approverRef/Relation/Expression, approvalSchema stages; role or metarole attachment."}, "B": {"score": 1, "note": "Approver elements correct; does not say where the policy rule is attached."}}
+{"id": "apr-02", "A": {"score": 2, "note": "All three certification notifiers correctly named."}, "B": {"score": 1, "note": "Notifiers correct but wrong category certReviewEvent (should be certCaseEvent) would break filter."}}
+{"id": "ntf-01", "A": {"score": 2, "note": "accountPasswordNotifier and simpleWorkflowNotifier."}, "B": {"score": 2, "note": "accountPasswordNotifier and simpleWorkflowNotifier."}}
+{"id": "ntf-02", "A": {"score": 2, "note": "basicAuthentication/oauth2; server username/password deprecated since 4.10."}, "B": {"score": 0, "note": "Username/password directly under server, no deprecation (must_not)."}}
+{"id": "ntf-03", "A": {"score": 2, "note": "simpleActivityPolicyRuleNotifier new in 4.10, not in 4.8."}, "B": {"score": 2, "note": "Not in 4.8; simpleActivityPolicyRuleNotifier in 4.10."}}
+{"id": "gui-01", "A": {"score": 2, "note": "Four necessities, ordered modules, MFA with two mandatory modules."}, "B": {"score": 2, "note": "Necessities, order, MFA with two required modules."}}
+{"id": "gui-02", "A": {"score": 2, "note": "name deprecated since 4.7, use identifier, sequence refs must match."}, "B": {"score": 2, "note": "Use identifier, name deprecated, sequence references must match."}}
+{"id": "gui-03", "A": {"score": 1, "note": "Points to homePage but doesn't state userDashboard removed in 4.8."}, "B": {"score": 2, "note": "userDashboard removed in 4.8; homePage and configurableUserDashboard."}}
+{"id": "gui-04", "A": {"score": 2, "note": "Full correct module list."}, "B": {"score": 1, "note": "Wrong element 'sms' instead of smsNonce, dubious 'otp', omits other."}}

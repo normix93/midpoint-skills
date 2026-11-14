@@ -1,0 +1,162 @@
+{
+ "res-01": {
+  "A": "skills",
+  "B": "baseline"
+ },
+ "res-02": {
+  "A": "skills",
+  "B": "baseline"
+ },
+ "res-03": {
+  "A": "baseline",
+  "B": "skills"
+ },
+ "res-04": {
+  "A": "skills",
+  "B": "baseline"
+ },
+ "res-05": {
+  "A": "baseline",
+  "B": "skills"
+ },
+ "res-06": {
+  "A": "skills",
+  "B": "baseline"
+ },
+ "res-07": {
+  "A": "baseline",
+  "B": "skills"
+ },
+ "res-08": {
+  "A": "skills",
+  "B": "baseline"
+ },
+ "res-09": {
+  "A": "baseline",
+  "B": "skills"
+ },
+ "res-10": {
+  "A": "skills",
+  "B": "baseline"
+ },
+ "map-01": {
+  "A": "skills",
+  "B": "baseline"
+ },
+ "map-02": {
+  "A": "baseline",
+  "B": "skills"
+ },
+ "map-03": {
+  "A": "baseline",
+  "B": "skills"
+ },
+ "map-04": {
+  "A": "baseline",
+  "B": "skills"
+ },
+ "map-05": {
+  "A": "baseline",
+  "B": "skills"
+ },
+ "map-06": {
+  "A": "skills",
+  "B": "baseline"
+ },
+ "rol-01": {
+  "A": "skills",
+  "B": "baseline"
+ },
+ "rol-02": {
+  "A": "baseline",
+  "B": "skills"
+ },
+ "rol-03": {
+  "A": "skills",
+  "B": "baseline"
+ },
+ "rol-04": {
+  "A": "skills",
+  "B": "baseline"
+ },
+ "rol-05": {
+  "A": "baseline",
+  "B": "skills"
+ },
+ "qry-01": {
+  "A": "skills",
+  "B": "baseline"
+ },
+ "qry-02": {
+  "A": "baseline",
+  "B": "skills"
+ },
+ "qry-03": {
+  "A": "baseline",
+  "B": "skills"
+ },
+ "qry-04": {
+  "A": "baseline",
+  "B": "skills"
+ },
+ "rst-01": {
+  "A": "skills",
+  "B": "baseline"
+ },
+ "rst-02": {
+  "A": "skills",
+  "B": "baseline"
+ },
+ "rst-03": {
+  "A": "baseline",
+  "B": "skills"
+ },
+ "tsk-01": {
+  "A": "skills",
+  "B": "baseline"
+ },
+ "tsk-02": {
+  "A": "baseline",
+  "B": "skills"
+ },
+ "tsk-03": {
+  "A": "baseline",
+  "B": "skills"
+ },
+ "apr-01": {
+  "A": "skills",
+  "B": "baseline"
+ },
+ "apr-02": {
+  "A": "skills",
+  "B": "baseline"
+ },
+ "ntf-01": {
+  "A": "skills",
+  "B": "baseline"
+ },
+ "ntf-02": {
+  "A": "skills",
+  "B": "baseline"
+ },
+ "ntf-03": {
+  "A": "skills",
+  "B": "baseline"
+ },
+ "gui-01": {
+  "A": "baseline",
+  "B": "skills"
+ },
+ "gui-02": {
+  "A": "skills",
+  "B": "baseline"
+ },
+ "gui-03": {
+  "A": "baseline",
+  "B": "skills"
+ },
+ "gui-04": {
+  "A": "skills",
+  "B": "baseline"
+ }
+}

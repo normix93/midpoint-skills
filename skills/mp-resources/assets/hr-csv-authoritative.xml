@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Authoritative (source) resource: an HR export in CSV creates, updates and deactivates users.
+  Valid for midPoint 4.8 and 4.10 (checked with validate_object.py for both versions).
+  Replace the OID, file path and column names. Columns used here: empNo,firstName,lastName,email,status
+  Pattern based on Evolveum's Apache-licensed samples (github.com/Evolveum/midpoint-samples).
+-->
+<resource xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+          xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+          xmlns:icfc="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/connector-schema-3"
+          oid="5e7c4b3a-1d0f-4e8a-9b6c-2a1f3e4d5c60">
+    <name>HR (CSV)</name>
+    <lifecycleState>active</lifecycleState> <!-- use "proposed" while testing with simulations -->
+    <connectorRef type="ConnectorType">
+        <filter>
+            <q:text>connectorType = "com.evolveum.polygon.connector.csv.CsvConnector"</q:text>
+        </filter>
+    </connectorRef>
+    <connectorConfiguration>
+        <icfc:configurationProperties
+                xmlns:csv="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/bundle/com.evolveum.polygon.connector-csv/com.evolveum.polygon.connector.csv.CsvConnector">
+            <csv:filePath>/opt/midpoint/var/hr/hr.csv</csv:filePath>
+            <csv:encoding>utf-8</csv:encoding>
+            <csv:fieldDelimiter>,</csv:fieldDelimiter>
+            <csv:quote>"</csv:quote>
+            <csv:headerExists>true</csv:headerExists>
+            <csv:uniqueAttribute>empNo</csv:uniqueAttribute>
+            <csv:nameAttribute>empNo</csv:nameAttribute>
+        </icfc:configurationProperties>
+    </connectorConfiguration>
+    <schemaHandling>
+        <objectType>
+            <kind>account</kind>
+            <intent>default</intent>
+            <displayName>HR person</displayName>
+            <default>true</default>
+            <delineation>
+                <objectClass>ri:AccountObjectClass</objectClass>
+            </delineation>
+            <focus>
+                <type>c:UserType</type>
+                <archetypeRef oid="00000000-0000-0000-0000-000000000702"/> <!-- built-in "Person" archetype -->
+            </focus>
+            <attribute>
+                <ref>ri:empNo</ref>
+                <inbound>
+                    <name>empNo-to-personalNumber</name>
+                    <strength>strong</strength>
+                    <target><path>personalNumber</path></target>
+                </inbound>
+                <inbound>
+                    <name>empNo-to-name</name>
+                    <strength>weak</strength> <!-- set username only once, never overwrite it -->
+                    <target><path>name</path></target>
+                </inbound>
+            </attribute>
+            <attribute>
+                <ref>ri:firstName</ref>
+                <inbound>
+                    <strength>strong</strength>
+                    <target><path>givenName</path></target>
+                </inbound>
+            </attribute>
+            <attribute>
+                <ref>ri:lastName</ref>
+                <inbound>
+                    <strength>strong</strength>
+                    <target><path>familyName</path></target>
+                </inbound>
+            </attribute>
+            <attribute>
+                <ref>ri:email</ref>
+                <inbound>
+                    <strength>strong</strength>
+                    <target><path>emailAddress</path></target>
+                </inbound>
+            </attribute>
+            <attribute>
+                <ref>ri:status</ref>
+                <inbound>
+                    <name>status-to-lifecycle</name>
+                    <strength>strong</strength>
+                    <expression>
+                        <script>
+                            <code>
+                                switch (input) {
+                                    case 'A': return 'active'
+                                    case 'L': return 'suspended'   // long leave
+                                    case 'T': return 'archived'    // terminated
+                                    default:  return 'draft'
+                                }
+                            </code>
+                        </script>
+                    </expression>
+                    <target><path>lifecycleState</path></target>
+                </inbound>
+            </attribute>
+            <correlation> <!-- how to find the existing user for an HR record (4.6+ syntax) -->
+                <correlators>
+                    <items>
+                        <name>by-personal-number</name>
+                        <item><ref>personalNumber</ref></item>
+                    </items>
+                </correlators>
+            </correlation>
+            <synchronization>
+                <reaction>
+                    <name>linked</name>
+                    <situation>linked</situation>
+                    <actions><synchronize/></actions>
+                </reaction>
+                <reaction>
+                    <name>new-person</name>
+                    <situation>unmatched</situation>
+                    <actions><addFocus/></actions>
+                </reaction>
+                <reaction>
+                    <name>existing-person</name>
+                    <situation>unlinked</situation>
+                    <actions><link/></actions>
+                </reaction>
+                <reaction>
+                    <name>removed-from-hr</name>
+                    <situation>deleted</situation>
+                    <actions><inactivateFocus/></actions>
+                </reaction>
+            </synchronization>
+        </objectType>
+    </schemaHandling>
+    <capabilities>
+        <configured>
+            <create><enabled>false</enabled></create>
+            <update><enabled>false</enabled></update>
+            <delete><enabled>false</enabled></delete>
+        </configured>
+    </capabilities>
+</resource>

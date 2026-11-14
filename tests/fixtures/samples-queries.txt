@@ -1,0 +1,208 @@
+. inOid '00000000-0000-0000-0000-000000000001'
+. inOid `focusAssignment?.getOrgRef()?.getOid()`
+. inOrg "00000000-0000-0org-0000-111111111111"
+. ownedByOid `simulationResultRef?.oid`
+abstract != true and template != true
+activation/effectiveStatus = "disabled"
+activation/effectiveStatus = "enabled"
+archetypeRef matches ( oid = "00000000-0000-0000-0000-000000000329" )
+archetypeRef matches (oid = "00000000-0000-0000-0000-000000000321" and targetType = ArchetypeType)
+archetypeRef matches (oid = "886833b6-b700-418d-9a5e-0abe6894720a" and targetType = ArchetypeType)
+archetypeRef matches (oid = "cee99b9e-afca-4cb9-b72b-6956d7621458" and targetType = ArchetypeType)
+archetypeRef/@/name = "AD - ad-group"
+archetypeRef/@/name = "AD - app-group"
+assignment/subtype = "test"
+assignment/targetRef matches ( targetType = ArchetypeType ) and assignment/targetRef/@/name = "Person"
+assignment/targetRef matches (oid = '00000000-0000-0000-0000-000000000004')
+assignment/targetRef matches (oid="metarole-OrgToOrg" and targetType = RoleType and relation = org:default)
+assignment/targetRef matches (oid="metarole-affiliationsPolicy" and targetType = RoleType and relation = org:default)
+attributes/businessCategory = "legacy-group"
+attributes/cn = "devel"
+attributes/cn = "jira-admins"
+attributes/cn = "jira-auditors"
+attributes/cn = "jira-developers"
+attributes/cn = "jira-users"
+attributes/cn not startsWith "app:"
+attributes/cn startsWith "app:"
+attributes/dn = "OU=Courses,OU=Exchange"
+attributes/dn = "ou=courses,dc=bshp,dc=edu"
+attributes/dn = "ou=groups,dc=bshp,dc=edu"
+attributes/dn = "ou=groups,dc=evolveum,dc=net"
+attributes/dn = "ou=groups,dc=example,dc=com"
+attributes/dn = "ou=posixgroups,dc=evolveum,dc=net"
+attributes/dn = "ou=unixgroups,dc=example,dc=com"
+attributes/dn = ``` return basic.getResourceIcfConfigurationPropertyValue(resource, 'baseContext')```//'dc=test-ad,dc=lab,dc=evolveum,dc=com'
+attributes/dn contains[stringIgnoreCase] ",cn=builtin,"
+attributes/dn contains[stringIgnoreCase] ",cn=managed service accounts,"
+attributes/dn contains[stringIgnoreCase] "cn=administrator,cn=users,"
+attributes/dn contains[stringIgnoreCase] "cn=guest,cn=users,"
+attributes/dn contains[stringIgnoreCase] "cn=krbtgt,cn=users,"
+attributes/dn contains[stringIgnoreCase] "cn=midpoint,cn=users,"
+attributes/empnum not startsWith "8"
+attributes/groupType = "-2147483640"
+attributes/groupType = "-2147483644"
+attributes/groupType = "-2147483646"
+attributes/groupType = "2"
+attributes/groupType = "4"
+attributes/groupType = "8"
+attributes/icfs:name = "IDMTUSAPR3"
+attributes/icfs:name = "admin"
+attributes/icfs:name = "midpoint"
+attributes/icfs:name = "root"
+attributes/icfs:name =[stringIgnoreCase] "administrator"
+attributes/icfs:name =[stringIgnoreCase] "jira-administrators"
+attributes/icfs:name =[stringIgnoreCase] "jira-software-users"
+attributes/icfs:name =[stringIgnoreCase] "root"
+attributes/ri:cn = "defenceAgainstDarkArts"
+attributes/ri:cn = "duellingClassroomAccess"
+attributes/ri:cn = "herbologyTeacher"
+attributes/ri:cn = "potionsTeacher"
+attributes/ri:cn = "transfigurationTeacher"
+attributes/ri:dn =[distinguishedName] "cn=idm,ou=Special Users,dc=example,dc=com"
+attributes/ri:dn =[distinguishedName] "uid=idm,ou=Administrators,dc=example,dc=com"
+attributes/ri:dn =[distinguishedName] "uid=idm,ou=accounts,dc=bshp,dc=edu"
+attributes/ri:dn =[stringIgnoreCase] "cn=idm,ou=Administrators,dc=evolveum,dc=net"
+attributes/ri:dn =[stringIgnoreCase] "cn=idm,ou=Administrators,dc=example,dc=com"
+attributes/ri:dn =[stringIgnoreCase] 'cn=Mail Service Account,ou=users,dc=example,dc=com'
+attributes/ri:dn =[stringIgnoreCase] 'cn=Spam Assassin Service Account,ou=users,dc=example,dc=com'
+attributes/ri:dn =[stringIgnoreCase] 'cn=Test123,ou=users,dc=example,dc=com'
+attributes/ri:dn =[stringIgnoreCase] 'cn=WWW Service Account,ou=users,dc=example,dc=com'
+attributes/ri:dn =[stringIgnoreCase] 'cn=admin,dc=example,dc=com'
+attributes/ri:dn =[stringIgnoreCase] 'cn=big-brothers,ou=groups,dc=example,dc=com'
+attributes/ri:dn =[stringIgnoreCase] 'cn=idm,ou=Administrators,dc=example,dc=com'
+attributes/ri:dn =[stringIgnoreCase] 'cn=printers-for-juniors,ou=groups,dc=example,dc=com'
+attributes/ri:dn =[stringIgnoreCase] `"cn=" + organizationalUnit +"-admins,ou=" + organizationalUnit + ",ou=customers,dc=example,dc=com"`
+attributes/ri:dn =[stringIgnoreCase] `"cn=" + organizationalUnit +"-powerusers,ou=" + organizationalUnit + ",ou=customers,dc=example,dc=com"`
+attributes/ri:dn =[stringIgnoreCase] `"cn=" + organizationalUnit +"-users,ou=" + organizationalUnit + ",ou=customers,dc=example,dc=com"`
+attributes/ri:dn endsWith[stringIgnoreCase] "CN=System Managed Accounts Group,CN=BUILTIN"
+attributes/ri:employeeType = "service"
+attributes/ri:lastname exists
+attributes/ri:lastname not exists
+attributes/ri:objectCategory endsWith[stringIgnoreCase] "CN=Computer,CN=Schema,CN=Configuration"
+c:connectorType = "ManualConnector"
+c:connectorType = "com.evolveum.polygon.connector.csv.CsvConnector"
+c:connectorType = "com.evolveum.polygon.connector.eduid.EduIdConnector"
+c:connectorType = "com.evolveum.polygon.connector.googleapps.GoogleAppsConnector"
+c:connectorType = "com.evolveum.polygon.connector.grouper.rest.GrouperConnector"
+c:connectorType = "com.evolveum.polygon.connector.jira.rest.JiraConnector"
+c:connectorType = "com.evolveum.polygon.connector.ldap.LdapConnector"
+c:connectorType = "com.evolveum.polygon.connector.ldap.ad.AdLdapConnector"
+c:connectorType = "com.evolveum.polygon.connector.msgraphapi.MSGraphConnector"
+c:connectorType = "com.evolveum.polygon.connector.openstackkeystone.rest.OpenStackConnector"
+c:connectorType = "com.evolveum.polygon.connector.sap.SapConnector"
+c:connectorType = "com.evolveum.polygon.connector.siebel.SiebelConnector"
+c:connectorType = "net.tirasa.connid.bundles.cmd.CmdConnector"
+c:connectorType = "org.identityconnectors.databasetable.DatabaseTableConnector"
+c:connectorType = "org.identityconnectors.ldap.LdapConnector"
+c:connectorType = "org.identityconnectors.office365.Office365Connector"
+c:connectorType = 'com.evolveum.polygon.connector.csv.CsvConnector'
+c:connectorType = 'com.evolveum.polygon.connector.ldap.LdapConnector'
+c:connectorType = 'org.identityconnectors.ldap.LdapConnector'
+c:name = "Folders"
+c:name = "Projects"
+category = 'LiveSynchronization'
+closeTimestamp not exists
+connectorType = "AsyncProvisioningConnector"
+connectorType = "AsyncUpdateConnector"
+connectorType = "com.evolveum.polygon.connector.csv.CsvConnector"
+connectorType = "com.evolveum.polygon.connector.csv.CsvConnector" and available = "true"
+connectorType = "com.evolveum.polygon.connector.grouper.GrouperConnector" and available = "true"
+connectorType = "com.evolveum.polygon.connector.ldap.LdapConnector"
+connectorType = "com.evolveum.polygon.connector.ldap.LdapConnector" and available = "true"
+connectorType = "com.evolveum.polygon.connector.ldap.LdapConnector" and available = true
+connectorType = "com.evolveum.polygon.connector.ldap.ad.AdLdapConnector"
+connectorType = "com.evolveum.polygon.connector.ldap.ad.AdLdapConnector" and available = true
+connectorType = "com.evolveum.polygon.connector.scripted.sql.ScriptedSQLConnector"
+connectorType = "com.evolveum.polygon.csvfile.CSVFileConnector"
+connectorType = "org.connid.bundles.unix.UnixConnector"
+connectorType = "org.identityconnectors.databasetable.DatabaseTableConnector"
+connectorType = "org.identityconnectors.databasetable.DatabaseTableConnector" and available = true
+connectorType = 'com.evolveum.polygon.connector.csv.CsvConnector'
+connectorType = 'com.evolveum.polygon.connector.ldap.LdapConnector' and available = true
+connectorType = 'com.evolveum.polygon.connector.ldap.ad.AdLdapConnector' and available = true
+connectorType = 'org.identityconnectors.databasetable.DatabaseTableConnector' and available = true
+connectorType='com.evolveum.polygon.connector.ldap.ad.AdLdapConnector' and available = true
+description = 'Created by midPoint'
+effectiveMarkRef matches ( oid = "29ee8246-8a6f-4858-872e-7134ac99877b" )
+effectiveMarkRef matches ( oid = "2cdf5d6c-9fab-4936-aacb-e484d58e3a12" )
+emailAddress endsWith "@evolveum.com"
+eventStage = 'execution' and timestamp greater `basic.addDuration(basic.currentDateTime(), "-P1D")`
+executionStatus = "runnable"
+extension/accessCategory = "Category I"
+extension/accessCategory = "Category II"
+extension/accessCategory = "Category III"
+extension/autoassignJobCode = $jobCode
+extension/privilegedAccess = true
+fullName not exists
+handlerUri = "http://midpoint.evolveum.com/xml/ns/public/model/synchronization/task/execute/handler-3"
+identifier = $input
+kind = "entitlement" or kind = "generic"
+locality = 'Bratislava'
+name != "administrator"
+name = "AD first steps"
+name = "Basic GitLab role for group"
+name = "Basic GitLab role for project"
+name = "Basic GitLab role for user"
+name = "Box Folde"
+name = "Box Group"
+name = "Box User"
+name = "Customer End User Role"
+name = "Group Membership Metarole"
+name = "Groups"
+name = "JIRA Account"
+name = "JIRA Group"
+name = "JIRA Project"
+name = "JIRA Projects"
+name = "Primary: Applicant"
+name = "Projects"
+name = "administrator"
+name = "sparrow" or name = "gibbons"
+name = $organizationalUnit
+name = $title
+name = 'End user'
+name = 'administrator'
+name = `courseMembership`
+name = `username`
+name =[polyStringNorm] 'boss1'
+name =[polyStringNorm] 'boss2'
+name contains 'OpenDJ'
+name startsWith 'Reconciliation Task' and schedulingState = 'suspended'
+name startsWith[polyStringNorm] 'a'
+name startsWith[polyStringNorm] 'b'
+name= "CUSTOMERS"
+name="All user assignments"
+name="Role Inducements"
+name='End user'
+name='Superuser'
+name='administrator'
+name='employee'
+nickName not exists
+nickName not exists and name startsWith[polyStringNorm] 'b'
+operationExecution/taskRef matches (oid = 'c570786d-e2f9-447d-9023-98ff63dfd88e') and operationExecution/status = 'fatal_error'
+operationalState/lastAvailabilityStatus = "up"
+operationalState/lastAvailabilityStatus = 'up'
+organization = "OU=_DISABLED" and extension/bshp:standing = "INACTIVE"
+personalNumber exists
+policySituation = "#resourceHealthDanger"
+policySituation = '#userCreatedByMidpoint'
+requestable = true
+requestable = true AND parentOrgRef matches (oid = "7878cf5d-9de2-486c-aeb7-41b438200a57")
+resourceRef matches (oid = '10000000-0000-0000-0000-000000000004')
+resourceRef matches (oid = '10000000-0000-0000-0000-000000000004') and pendingOperation exists
+resourceRef matches (oid = '32531590-4606-4333-9cc2-0faa1ae68509')
+resourceRef matches (oid = '62fa0f2e-0f90-4800-ae88-ea06dbbbcbbf') and objectClass = ri:AccountObjectClass
+riskLevel = "high"
+roleMembershipRef matches ( oid = "552043f0-e981-43c5-9ab6-c1bafafbee92" )
+roleMembershipRef matches (oid = '6f60f403-aba0-4718-aae9-b33b9d2a01df')
+subtype = "customer"
+subtype = "customer" or name = "End user"
+subtype = "customer" or name = "End user" or name = "Delegated Administration Role"
+subtype = "customer-admin" or subtype = "customer-user"
+subtype = "functional"
+subtype = "root"
+subtype = 'foo'
+subtype = 'test'
+subtype='EMP'
+targetRef/@/archetypeRef matches ( oid = "00000000-0000-0000-0000-000000000330" )
+targetRef/@/archetypeRef matches ( oid = "00000000-0000-0000-0000-000000000331" )
+type = 'c:ShadowType'

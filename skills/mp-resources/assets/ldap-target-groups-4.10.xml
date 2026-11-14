@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Target resource (OpenLDAP-style) with accounts and groups, midPoint 4.10 association model
+  (schemaHandling/associationType, introduced in 4.9). For 4.8 use ldap-target-groups-4.8.xml.
+  Groups are entitlements linked to roles; a user who has a role gets the role's group via associationFromLink.
+  managedAssociationPairs makes the LDAP connector expose the native reference attribute ri:group (memberOf / member).
+  Pattern based on Evolveum's Apache-licensed samples (github.com/Evolveum/midpoint-samples, demo/alice).
+-->
+<resource xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+          xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+          xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+          xmlns:icfc="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/connector-schema-3"
+          xmlns:mr="http://prism.evolveum.com/xml/ns/public/matching-rule-3"
+          oid="0c9a3e1f-6b2d-4c8e-a7f1-3d5b9e2c4a10">
+    <name>LDAP</name>
+    <connectorRef type="ConnectorType">
+        <filter>
+            <q:text>connectorType = "com.evolveum.polygon.connector.ldap.LdapConnector"</q:text>
+        </filter>
+    </connectorRef>
+    <connectorConfiguration>
+        <icfc:configurationProperties
+                xmlns:ldap="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/bundle/com.evolveum.polygon.connector-ldap/com.evolveum.polygon.connector.ldap.LdapConnector">
+            <ldap:host>ldap.example.com</ldap:host>
+            <ldap:port>636</ldap:port>
+            <ldap:connectionSecurity>ssl</ldap:connectionSecurity>
+            <ldap:baseContext>dc=example,dc=com</ldap:baseContext>
+            <ldap:bindDn>cn=idm,ou=Administrators,dc=example,dc=com</ldap:bindDn>
+            <ldap:bindPassword><t:clearValue>change-me</t:clearValue></ldap:bindPassword>
+            <ldap:passwordHashAlgorithm>SSHA</ldap:passwordHashAlgorithm>
+            <ldap:vlvSortAttribute>uid,cn</ldap:vlvSortAttribute>
+            <ldap:operationalAttributes>memberOf</ldap:operationalAttributes>
+            <ldap:managedAssociationPairs>"inetOrgPerson"+memberOf -# "groupOfNames"+member</ldap:managedAssociationPairs>
+            <ldap:placeholderMember>cn=dummy,o=whatever</ldap:placeholderMember>
+        </icfc:configurationProperties>
+    </connectorConfiguration>
+    <schemaHandling>
+        <objectType>
+            <kind>account</kind>
+            <intent>default</intent>
+            <default>true</default>
+            <delineation>
+                <objectClass>ri:inetOrgPerson</objectClass>
+                <baseContext>
+                    <objectClass>ri:organizationalUnit</objectClass>
+                    <filter><q:text>attributes/dn = "ou=people,dc=example,dc=com"</q:text></filter>
+                </baseContext>
+            </delineation>
+            <focus><type>c:UserType</type></focus>
+            <attribute>
+                <ref>ri:dn</ref>
+                <matchingRule>mr:distinguishedName</matchingRule>
+                <outbound>
+                    <strength>weak</strength> <!-- computed once; renames handled explicitly if needed -->
+                    <source><path>name</path></source>
+                    <expression>
+                        <script>
+                            <code>basic.composeDnWithSuffix('uid', name, 'ou=people,dc=example,dc=com')</code>
+                        </script>
+                    </expression>
+                </outbound>
+            </attribute>
+            <attribute>
+                <ref>ri:uid</ref>
+                <outbound>
+                    <strength>strong</strength>
+                    <source><path>name</path></source>
+                </outbound>
+            </attribute>
+            <attribute>
+                <ref>ri:cn</ref>
+                <outbound>
+                    <source><path>fullName</path></source>
+                </outbound>
+            </attribute>
+            <attribute>
+                <ref>ri:sn</ref>
+                <outbound>
+                    <source><path>familyName</path></source>
+                </outbound>
+            </attribute>
+            <attribute>
+                <ref>ri:givenName</ref>
+                <outbound>
+                    <source><path>givenName</path></source>
+                </outbound>
+            </attribute>
+            <attribute>
+                <ref>ri:mail</ref>
+                <outbound>
+                    <source><path>emailAddress</path></source>
+                </outbound>
+            </attribute>
+            <marking>
+                <markRef oid="00000000-0000-0000-0000-000000000800"/> <!-- Protected: midPoint will not touch it -->
+                <pattern>
+                    <filter><q:text>attributes/dn = "cn=admin,dc=example,dc=com"</q:text></filter>
+                </pattern>
+            </marking>
+            <correlation>
+                <correlators>
+                    <items>
+                        <item><ref>name</ref></item>
+                    </items>
+                </correlators>
+            </correlation>
+            <synchronization>
+                <reaction><situation>linked</situation><actions><synchronize/></actions></reaction>
+                <reaction><situation>unlinked</situation><actions><link/></actions></reaction>
+                <reaction><situation>deleted</situation><actions><synchronize/></actions></reaction>
+                <!-- unmatched: no reaction = report only (orphan accounts stay untouched) -->
+            </synchronization>
+        </objectType>
+        <objectType>
+            <kind>entitlement</kind>
+            <intent>group</intent>
+            <delineation>
+                <objectClass>ri:groupOfNames</objectClass>
+                <baseContext>
+                    <objectClass>ri:organizationalUnit</objectClass>
+                    <filter><q:text>attributes/dn = "ou=groups,dc=example,dc=com"</q:text></filter>
+                </baseContext>
+            </delineation>
+            <focus><type>c:RoleType</type></focus>
+            <attribute>
+                <ref>ri:cn</ref>
+                <inbound>
+                    <strength>weak</strength>
+                    <target><path>name</path></target>
+                </inbound>
+            </attribute>
+            <correlation>
+                <correlators>
+                    <items><item><ref>name</ref></item></items>
+                </correlators>
+            </correlation>
+            <synchronization>
+                <reaction><situation>linked</situation><actions><synchronize/></actions></reaction>
+                <reaction><situation>unlinked</situation><actions><link/></actions></reaction>
+                <reaction><situation>unmatched</situation><actions><addFocus/></actions></reaction>
+            </synchronization>
+        </objectType>
+        <associationType>
+            <name>ri:groupMembership</name>
+            <subject>
+                <objectType>
+                    <kind>account</kind>
+                    <intent>default</intent>
+                </objectType>
+                <association>
+                    <ref>ri:group</ref>
+                    <sourceAttributeRef>ri:group</sourceAttributeRef> <!-- native reference attribute from the connector -->
+                    <outbound>
+                        <strength>strong</strength>
+                        <expression>
+                            <associationConstruction>
+                                <objectRef>
+                                    <ref>ri:group</ref>
+                                    <mapping>
+                                        <expression><associationFromLink/></expression>
+                                    </mapping>
+                                </objectRef>
+                            </associationConstruction>
+                        </expression>
+                    </outbound>
+                </association>
+            </subject>
+            <object>
+                <objectType>
+                    <kind>entitlement</kind>
+                    <intent>group</intent>
+                </objectType>
+            </object>
+        </associationType>
+    </schemaHandling>
+</resource>

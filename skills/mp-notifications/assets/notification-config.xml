@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Notification configuration (midPoint 4.5+ syntax, valid for 4.8 and 4.10). These two elements belong inside the
+  system configuration object (00000000-0000-0000-0000-000000000001): merge them, do not replace the object.
+  Here they are wrapped in <systemConfiguration> only so the file can be validated.
+  Test with <redirectToFile> first so nobody receives test mails.
+-->
+<systemConfiguration xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+                     xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+                     oid="00000000-0000-0000-0000-000000000001">
+    <name>SystemConfiguration</name>
+    <notificationConfiguration>
+        <handler>
+            <!-- new account created: tell the account owner (password included only if generated) -->
+            <accountPasswordNotifier>
+                <name>account-password-to-owner</name>
+                <operation>add</operation>
+                <status>success</status>
+                <recipientExpression>
+                    <script><code>requestee?.emailAddress</code></script>
+                </recipientExpression>
+                <transport>main</transport>
+            </accountPasswordNotifier>
+        </handler>
+        <handler>
+            <!-- approvers get a mail when a work item is assigned to them; requester when the request finishes -->
+            <simpleWorkflowNotifier>
+                <name>work-items</name>
+                <category>workItemEvent</category>
+                <recipientExpression>
+                    <script><code>assignee?.emailAddress</code></script>
+                </recipientExpression>
+                <transport>main</transport>
+            </simpleWorkflowNotifier>
+        </handler>
+        <handler>
+            <!-- custom message from a message template (localized by recipient's preferredLanguage) -->
+            <generalNotifier>
+                <name>user-disabled-to-manager</name>
+                <category>modelEvent</category>
+                <operation>modify</operation>
+                <focusType>UserType</focusType>
+                <expressionFilter>
+                    <script>
+                        <code>
+                            def delta = event.focusContext?.primaryDelta
+                            delta != null &amp;&amp; event.isUserRelated() &amp;&amp;
+                                requestee?.activation?.administrativeStatus?.toString() == 'DISABLED'
+                        </code>
+                    </script>
+                </expressionFilter>
+                <recipientExpression>
+                    <script>
+                        <code>midpoint.getManagers(requestee)*.emailAddress.findAll { it != null }</code>
+                    </script>
+                </recipientExpression>
+                <messageTemplateRef oid="e5f6a7b8-c9d0-4e1f-8a2b-3c4d5e6f7a80"/>
+                <transport>main</transport>
+            </generalNotifier>
+        </handler>
+    </notificationConfiguration>
+    <messageTransportConfiguration>
+        <mail>
+            <name>main</name>
+            <server>
+                <host>smtp.example.com</host>
+                <port>587</port>
+                <transportSecurity>starttlsRequired</transportSecurity>
+                <!-- Present in the current support-4.8 and support-4.10 schemas. Older 4.8.x patch releases only
+                     know <username>/<password> directly under <server> (deprecated since 4.10, removal planned in 5.0). -->
+                <basicAuthentication>
+                    <username>midpoint@example.com</username>
+                    <password><t:clearValue>change-me</t:clearValue></password>
+                </basicAuthentication>
+            </server>
+            <defaultFrom>idm@example.com</defaultFrom>
+            <redirectToFile>/opt/midpoint/var/log/mail-notifications.log</redirectToFile> <!-- remove in production -->
+        </mail>
+    </messageTransportConfiguration>
+</systemConfiguration>

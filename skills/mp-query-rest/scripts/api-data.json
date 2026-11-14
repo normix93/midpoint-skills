@@ -1,0 +1,511 @@
+{
+ "4.8": {
+  "_generated": "tools/build_api.py (midpoint 6acbc45 2026-11-11, prism 5adc66b 2026-10-23; license Apache-2.0)",
+  "restTypes": {
+   "roleAnalysisSession": "RoleAnalysisSessionType",
+   "roleAnalysisCluster": "RoleAnalysisClusterType",
+   "connectors": "ConnectorType",
+   "connectorHosts": "ConnectorHostType",
+   "genericObjects": "GenericObjectType",
+   "marks": "MarkType",
+   "resources": "ResourceType",
+   "users": "UserType",
+   "objectTemplates": "ObjectTemplateType",
+   "systemConfigurations": "SystemConfigurationType",
+   "tasks": "TaskType",
+   "shadows": "ShadowType",
+   "roles": "RoleType",
+   "valuePolicies": "ValuePolicyType",
+   "nodes": "NodeType",
+   "forms": "FormType",
+   "orgs": "OrgType",
+   "abstractRoles": "AbstractRoleType",
+   "focus": "FocusType",
+   "assignmentHolders": "AssignmentHolderType",
+   "reports": "ReportType",
+   "reportData": "ReportDataType",
+   "securityPolicies": "SecurityPolicyType",
+   "lookupTables": "LookupTableType",
+   "accessCertificationDefinitions": "AccessCertificationDefinitionType",
+   "accessCertificationCampaigns": "AccessCertificationCampaignType",
+   "sequences": "SequenceType",
+   "services": "ServiceType",
+   "cases": "CaseType",
+   "functionLibraries": "FunctionLibraryType",
+   "objectCollections": "ObjectCollectionType",
+   "archetypes": "ArchetypeType",
+   "dashboards": "DashboardType",
+   "messageTemplates": "MessageTemplateType",
+   "simulationResults": "SimulationResultType",
+   "objects": "ObjectType"
+  },
+  "query": {
+   "filters": [
+    "anyIn",
+    "contains",
+    "endsWith",
+    "equal",
+    "exists",
+    "fullText",
+    "greater",
+    "greaterOrEqual",
+    "inOid",
+    "inOrg",
+    "isRoot",
+    "less",
+    "lessOrEqual",
+    "levenshtein",
+    "matches",
+    "notEqual",
+    "ownedBy",
+    "ownedByOid",
+    "referencedBy",
+    "similarity",
+    "startsWith",
+    "type"
+   ],
+   "aliases": {
+    "=": "equal",
+    "<": "less",
+    ">": "greater",
+    "<=": "lessOrEqual",
+    ">=": "greaterOrEqual",
+    "!=": "notEqual"
+   },
+   "referenceKeywords": [
+    "oid",
+    "targetType",
+    "relation"
+   ],
+   "polyStringMatchingKeywords": [],
+   "infraPaths": [],
+   "logical": [
+    "and",
+    "or",
+    "not"
+   ]
+  },
+  "options": {
+   "get": [
+    "raw",
+    "noFetch",
+    "noDiscovery",
+    "resolveNames",
+    "distinct"
+   ],
+   "execute": [
+    "raw",
+    "executeImmediatelyAfterApproval",
+    "force",
+    "pushChanges",
+    "noCrypt",
+    "overwrite",
+    "reconcile",
+    "isImport",
+    "limitPropagation",
+    "reevaluateSearchFilters"
+   ]
+  },
+  "endpoints": [
+   [
+    "POST",
+    "/{type}/{oid}/generate"
+   ],
+   [
+    "POST",
+    "/rpc/generate"
+   ],
+   [
+    "POST",
+    "/{type}/{oid}/validate"
+   ],
+   [
+    "POST",
+    "/rpc/validate"
+   ],
+   [
+    "GET",
+    "/users/{id}/policy"
+   ],
+   [
+    "GET",
+    "/{type}/{id}"
+   ],
+   [
+    "GET",
+    "/self/"
+   ],
+   [
+    "GET",
+    "/self"
+   ],
+   [
+    "POST",
+    "/{type}/"
+   ],
+   [
+    "POST",
+    "/{type}"
+   ],
+   [
+    "GET",
+    "/{type}"
+   ],
+   [
+    "PUT",
+    "/{type}/{id}"
+   ],
+   [
+    "DELETE",
+    "/{type}/{id}"
+   ],
+   [
+    "POST",
+    "/{type}/{oid}"
+   ],
+   [
+    "PATCH",
+    "/{type}/{oid}"
+   ],
+   [
+    "POST",
+    "/notifyChange"
+   ],
+   [
+    "GET",
+    "/shadows/{oid}/owner"
+   ],
+   [
+    "POST",
+    "/shadows/{oid}/import"
+   ],
+   [
+    "POST",
+    "/{type}/search"
+   ],
+   [
+    "POST",
+    "/resources/{resourceOid}/import/{objectClass}"
+   ],
+   [
+    "POST",
+    "/resources/{resourceOid}/test"
+   ],
+   [
+    "POST",
+    "/tasks/{oid}/suspend"
+   ],
+   [
+    "POST",
+    "/tasks/{oid}/resume"
+   ],
+   [
+    "POST",
+    "/tasks/{oid}/run"
+   ],
+   [
+    "POST",
+    "/rpc/executeScript"
+   ],
+   [
+    "POST",
+    "/rpc/compare"
+   ],
+   [
+    "GET",
+    "/log/size"
+   ],
+   [
+    "GET",
+    "/log"
+   ],
+   [
+    "POST",
+    "/users/{oid}/credential"
+   ],
+   [
+    "GET",
+    "/threads"
+   ],
+   [
+    "GET",
+    "/tasks/threads"
+   ],
+   [
+    "GET",
+    "/tasks/{oid}/threads"
+   ]
+  ]
+ },
+ "4.10": {
+  "_generated": "tools/build_api.py (midpoint 3f14ad4 2026-11-12, prism 16c3c21 2026-10-28; license EUPL-1.2)",
+  "restTypes": {
+   "roleAnalysisOutlier": "RoleAnalysisOutlierType",
+   "roleAnalysisSession": "RoleAnalysisSessionType",
+   "roleAnalysisCluster": "RoleAnalysisClusterType",
+   "connectors": "ConnectorType",
+   "connectorHosts": "ConnectorHostType",
+   "genericObjects": "GenericObjectType",
+   "marks": "MarkType",
+   "resources": "ResourceType",
+   "users": "UserType",
+   "objectTemplates": "ObjectTemplateType",
+   "systemConfigurations": "SystemConfigurationType",
+   "tasks": "TaskType",
+   "shadows": "ShadowType",
+   "roles": "RoleType",
+   "valuePolicies": "ValuePolicyType",
+   "nodes": "NodeType",
+   "forms": "FormType",
+   "orgs": "OrgType",
+   "abstractRoles": "AbstractRoleType",
+   "focus": "FocusType",
+   "assignmentHolders": "AssignmentHolderType",
+   "reports": "ReportType",
+   "reportData": "ReportDataType",
+   "securityPolicies": "SecurityPolicyType",
+   "lookupTables": "LookupTableType",
+   "accessCertificationDefinitions": "AccessCertificationDefinitionType",
+   "accessCertificationCampaigns": "AccessCertificationCampaignType",
+   "sequences": "SequenceType",
+   "services": "ServiceType",
+   "cases": "CaseType",
+   "functionLibraries": "FunctionLibraryType",
+   "objectCollections": "ObjectCollectionType",
+   "archetypes": "ArchetypeType",
+   "dashboards": "DashboardType",
+   "messageTemplates": "MessageTemplateType",
+   "simulationResults": "SimulationResultType",
+   "policies": "PolicyType",
+   "schemas": "SchemaType",
+   "objects": "ObjectType"
+  },
+  "query": {
+   "filters": [
+    "anyIn",
+    "contains",
+    "endsWith",
+    "equal",
+    "exists",
+    "fullText",
+    "greater",
+    "greaterOrEqual",
+    "inOid",
+    "inOrg",
+    "isRoot",
+    "less",
+    "lessOrEqual",
+    "levenshtein",
+    "matches",
+    "notEqual",
+    "ownedBy",
+    "ownedByOid",
+    "referencedBy",
+    "similarity",
+    "startsWith",
+    "type"
+   ],
+   "aliases": {
+    "=": "equal",
+    "<": "less",
+    ">": "greater",
+    "<=": "lessOrEqual",
+    ">=": "greaterOrEqual",
+    "!=": "notEqual"
+   },
+   "referenceKeywords": [
+    "oid",
+    "targetType",
+    "relation",
+    "target"
+   ],
+   "polyStringMatchingKeywords": [
+    "strictIgnoreCase",
+    "origIgnoreCase",
+    "normIgnoreCase"
+   ],
+   "infraPaths": [
+    "@type",
+    "@path",
+    "@relation",
+    "@metadata"
+   ],
+   "logical": [
+    "and",
+    "or",
+    "not"
+   ]
+  },
+  "options": {
+   "get": [
+    "raw",
+    "noFetch",
+    "noDiscovery",
+    "resolveNames",
+    "distinct"
+   ],
+   "execute": [
+    "raw",
+    "executeImmediatelyAfterApproval",
+    "force",
+    "pushChanges",
+    "noCrypt",
+    "overwrite",
+    "reconcile",
+    "isImport",
+    "limitPropagation",
+    "reevaluateSearchFilters"
+   ]
+  },
+  "endpoints": [
+   [
+    "POST",
+    "/{type}/{oid}/generate"
+   ],
+   [
+    "POST",
+    "/rpc/generate"
+   ],
+   [
+    "POST",
+    "/{type}/{oid}/validate"
+   ],
+   [
+    "POST",
+    "/rpc/validate"
+   ],
+   [
+    "GET",
+    "/users/{id}/policy"
+   ],
+   [
+    "GET",
+    "/{type}/{id}"
+   ],
+   [
+    "GET",
+    "/self/"
+   ],
+   [
+    "GET",
+    "/self"
+   ],
+   [
+    "POST",
+    "/{type}/"
+   ],
+   [
+    "POST",
+    "/{type}"
+   ],
+   [
+    "GET",
+    "/{type}"
+   ],
+   [
+    "PUT",
+    "/{type}/{id}"
+   ],
+   [
+    "DELETE",
+    "/{type}/{id}"
+   ],
+   [
+    "POST",
+    "/{type}/{oid}"
+   ],
+   [
+    "PATCH",
+    "/{type}/{oid}"
+   ],
+   [
+    "POST",
+    "/notifyChange"
+   ],
+   [
+    "GET",
+    "/shadows/{oid}/owner"
+   ],
+   [
+    "POST",
+    "/shadows/{oid}/import"
+   ],
+   [
+    "POST",
+    "/{type}/search"
+   ],
+   [
+    "POST",
+    "/resources/{resourceOid}/import/{objectClass}"
+   ],
+   [
+    "POST",
+    "/resources/{resourceOid}/test"
+   ],
+   [
+    "POST",
+    "/tasks/{oid}/suspend"
+   ],
+   [
+    "POST",
+    "/tasks/{oid}/resume"
+   ],
+   [
+    "POST",
+    "/tasks/{oid}/run"
+   ],
+   [
+    "POST",
+    "/rpc/executeScript"
+   ],
+   [
+    "POST",
+    "/rpc/compare"
+   ],
+   [
+    "GET",
+    "/log/size"
+   ],
+   [
+    "GET",
+    "/log"
+   ],
+   [
+    "POST",
+    "/users/{oid}/credential"
+   ],
+   [
+    "GET",
+    "/threads"
+   ],
+   [
+    "GET",
+    "/tasks/threads"
+   ],
+   [
+    "GET",
+    "/tasks/{oid}/threads"
+   ],
+   [
+    "POST",
+    "/cases/{oid}/workItems/{id}/complete"
+   ],
+   [
+    "POST",
+    "/cases/{oid}/workItems/{id}/delegate"
+   ],
+   [
+    "POST",
+    "/cases/{oid}/workItems/{id}/claim"
+   ],
+   [
+    "POST",
+    "/cases/{oid}/workItems/{id}/release"
+   ],
+   [
+    "POST",
+    "/cases/{oid}/cancel"
+   ]
+  ]
+ }
+}

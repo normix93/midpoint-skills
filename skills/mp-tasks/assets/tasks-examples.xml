@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Activity-based tasks (4.4+ syntax), valid for midPoint 4.8 and 4.10:
+    1. nightly reconciliation of the HR resource, 4 worker threads
+    2. weekly recompute of active users with a given archetype, in preview (simulation) mode first
+    3. iterative bulk action: disable users whose HR record says "terminated" but are still enabled
+  Import, then check the first run in preview before switching <mode> to full. OIDs are placeholders.
+-->
+<objects xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+         xmlns:s="http://midpoint.evolveum.com/xml/ns/public/model/scripting-3">
+
+    <task oid="a1b2c3d4-0001-4e5f-8a9b-0c1d2e3f4a50">
+        <name>Reconciliation: HR</name>
+        <executionState>runnable</executionState>
+        <schedule>
+            <recurrence>recurring</recurrence>
+            <cronLikePattern>0 30 2 * * ?</cronLikePattern>   <!-- 02:30 every night (Quartz syntax, seconds first) -->
+            <misfireAction>executeImmediately</misfireAction>
+        </schedule>
+        <activity>
+            <work>
+                <reconciliation>
+                    <resourceObjects>
+                        <resourceRef oid="5e7c4b3a-1d0f-4e8a-9b6c-2a1f3e4d5c60"/>
+                        <kind>account</kind>
+                        <intent>default</intent>
+                    </resourceObjects>
+                </reconciliation>
+            </work>
+            <distribution>
+                <workerThreads>4</workerThreads>
+            </distribution>
+        </activity>
+    </task>
+
+    <task oid="a1b2c3d4-0002-4e5f-8a9b-0c1d2e3f4a50">
+        <name>Recompute: persons (preview)</name>
+        <executionState>suspended</executionState>   <!-- start it manually from the GUI -->
+        <schedule>
+            <recurrence>recurring</recurrence>
+            <interval>604800</interval>              <!-- seconds: weekly -->
+        </schedule>
+        <activity>
+            <work>
+                <recomputation>
+                    <objects>
+                        <type>UserType</type>
+                        <query>
+                            <q:filter>
+                                <q:text>archetypeRef matches (oid = "00000000-0000-0000-0000-000000000702") and activation/effectiveStatus = "enabled"</q:text>
+                            </q:filter>
+                        </query>
+                    </objects>
+                </recomputation>
+            </work>
+            <execution>
+                <mode>preview</mode>                 <!-- results go to a SimulationResult; switch to full when satisfied -->
+            </execution>
+        </activity>
+    </task>
+
+    <task oid="a1b2c3d4-0003-4e5f-8a9b-0c1d2e3f4a50">
+        <name>Disable terminated users</name>
+        <executionState>runnable</executionState>
+        <schedule>
+            <recurrence>single</recurrence>
+        </schedule>
+        <activity>
+            <work>
+                <iterativeScripting>
+                    <objects>
+                        <type>UserType</type>
+                        <query>
+                            <q:filter>
+                                <q:text>lifecycleState = "archived" and activation/administrativeStatus != "disabled"</q:text>
+                            </q:filter>
+                        </query>
+                    </objects>
+                    <scriptExecutionRequest>
+                        <s:action>
+                            <s:type>disable</s:type>
+                        </s:action>
+                    </scriptExecutionRequest>
+                </iterativeScripting>
+            </work>
+        </activity>
+    </task>
+</objects>

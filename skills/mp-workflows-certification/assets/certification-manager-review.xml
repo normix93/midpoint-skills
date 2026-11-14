@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Quarterly access review (valid for 4.8 and 4.10): managers review the roles directly assigned to the people they
+  manage; revoked assignments are removed automatically when the campaign closes.
+  Create the campaign from this definition in the GUI (Certification -> Campaign definitions -> Create campaign),
+  or schedule it with a task (4.10: certificationStartCampaign work definition).
+-->
+<accessCertificationDefinition xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+                               xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+                               oid="d4e5f6a7-b8c9-4d0e-9f1a-2b3c4d5e6f70">
+    <name>Quarterly manager review of role assignments</name>
+    <handlerUri>http://midpoint.evolveum.com/xml/ns/public/certification/handlers-3#direct-assignment</handlerUri>
+    <scopeDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                     xsi:type="AccessCertificationAssignmentReviewScopeType">
+        <objectType>UserType</objectType>
+        <searchFilter>
+            <q:text>activation/effectiveStatus = "enabled"</q:text>
+        </searchFilter>
+        <includeRoles>true</includeRoles>
+        <includeOrgs>false</includeOrgs>
+        <includeResources>false</includeResources>
+        <enabledItemsOnly>true</enabledItemsOnly>
+    </scopeDefinition>
+    <stageDefinition>
+        <number>1</number>
+        <name>Manager review</name>
+        <duration>P14D</duration>
+        <notifyBeforeDeadline>P3D</notifyBeforeDeadline>
+        <reviewerSpecification>
+            <useObjectManager>
+                <allowSelf>false</allowSelf>
+            </useObjectManager>
+            <defaultReviewerRef oid="c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f" type="UserType"/> <!-- when no manager -->
+        </reviewerSpecification>
+        <outcomeIfNoReviewers>accept</outcomeIfNoReviewers>
+    </stageDefinition>
+    <remediationDefinition>
+        <style>automated</style>
+    </remediationDefinition>
+</accessCertificationDefinition>
