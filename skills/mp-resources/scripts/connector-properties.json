@@ -417,7 +417,7 @@
    }
   },
   "reference": "references/connectors/ldap.md",
-  "release": "connector-ldap v3.10"
+  "release": "connector-ldap v4.0.0"
  },
  "com.evolveum.polygon.connector.ldap.ad.AdLdapConnector": {
   "properties": {
@@ -751,7 +751,7 @@
    }
   },
   "reference": "references/connectors/ldap.md",
-  "release": "connector-ldap v3.10"
+  "release": "connector-ldap v4.0.0"
  },
  "com.evolveum.polygon.connector.msgraphapi.MSGraphConnector": {
   "properties": {
